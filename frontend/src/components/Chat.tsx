@@ -5,7 +5,7 @@ export type ChatMessage = { mine: boolean, from: string, text: string };
 
 export const Chat = ({ messages, disabled, onSend }: { messages: ChatMessage[], disabled: boolean, onSend: (text: string) => void }) => {
     const [text, setText] = useState("");
-    return <section className="rounded-2xl bg-slate-900 p-5 ring-1 ring-white/10">
+    return <section className="rounded-2xl bg-slate-900/70 p-5 shadow-xl ring-1 ring-white/10 backdrop-blur">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">Chat</h2>
         <div aria-live="polite" className="mt-2 flex max-h-40 flex-col-reverse overflow-y-auto text-sm">
             <div>

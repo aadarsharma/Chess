@@ -72,7 +72,7 @@ export const GameView = ({ chess, orientation, movable, names, clock, running, o
         const active = running && chess.turn() === color;
         const remaining = clock ? clock.time[color] - (active ? Date.now() - clock.at : 0) : null;
         const advantage = color === "w" ? lead : -lead;
-        return <div className="flex min-h-[3.25rem] items-center justify-between gap-3 py-2">
+        return <div className={`my-2 flex min-h-[3.5rem] items-center justify-between gap-3 rounded-xl px-3 py-1.5 ring-1 transition ${active ? "bg-emerald-500/10 ring-emerald-400/40" : "bg-slate-900/50 ring-white/5"}`}>
             <div className="min-w-0">
                 <p className="flex items-center gap-2 font-semibold">
                     <span className={`h-3 w-3 shrink-0 rounded-full ring-1 ring-slate-500 ${color === "w" ? "bg-white" : "bg-black"}`} />
@@ -91,16 +91,16 @@ export const GameView = ({ chess, orientation, movable, names, clock, running, o
 
     return <Layout connection={connection}>
         <div className="grid items-start gap-6 lg:grid-cols-[1fr_22rem]">
-            <div className="mx-auto w-full max-w-[min(38rem,calc(100vh-13rem))] min-w-0">
+            <div className="mx-auto w-full max-w-[min(38rem,calc(100vh-15rem))] min-w-0">
                 {playerBar(opposite(bottom))}
                 <ChessBoard chess={live ? chess : positionAt(chess, shown)} orientation={bottom} movable={live ? movable : null} theme={settings.theme} onMove={onMove} />
                 {playerBar(bottom)}
             </div>
             <aside className="space-y-4">
-                <section className="rounded-2xl bg-slate-900 p-5 ring-1 ring-white/10">
+                <section className="rounded-2xl bg-slate-900/70 p-5 shadow-xl ring-1 ring-white/10 backdrop-blur">
                     {status}
                 </section>
-                <section className="rounded-2xl bg-slate-900 p-5 ring-1 ring-white/10">
+                <section className="rounded-2xl bg-slate-900/70 p-5 shadow-xl ring-1 ring-white/10 backdrop-blur">
                     <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">Moves</h2>
                     {length === 0
                         ? <p className="mt-2 text-slate-500">No moves yet</p>
