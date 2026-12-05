@@ -29,9 +29,69 @@ Both players see moves, clocks and chat as they happen.
 ### Mobile
 <img src="./frontend/images/mobile.png" alt="Finished game on a phone-sized screen" width="320">
 
-### System Architecture
+## System Architecture
 
-![System Architecture](./frontend/images/chess.png)
+The browser loads the React app from Vercel, then opens a WebSocket to the game server on Render. Online games go through the server; computer and pass-and-play games run entirely in the browser.
+
+```mermaid
+flowchart LR
+    vercel["Vercel<br/>static frontend"]
+
+    subgraph browser["Player's browser"]
+        ui["React app<br/>chess.js"]
+        bot["Web Worker<br/>computer opponent"]
+        storage[("localStorage<br/>name, theme, sound")]
+    end
+
+    subgraph render["Render: Node.js game server"]
+        ws["WebSocket server<br/>ws"]
+        manager["GameManager<br/>public queues and invite rooms"]
+        game["Game<br/>move validation, clocks,<br/>draws, resignation, chat"]
+        ws --> manager --> game
+    end
+
+    vercel -- "HTTPS: app files" --> ui
+    ui <--> bot
+    ui <--> storage
+    ui <-- "WSS: JSON messages" --> ws
+```
+
+### Online game flow
+
+```mermaid
+sequenceDiagram
+    participant A as Player A
+    participant S as Game server
+    participant B as Player B
+
+    A->>S: init_game (name, time control)
+    B->>S: init_game (name, time control)
+    S-->>A: init_game (color, opponent, clock)
+    S-->>B: init_game (color, opponent, clock)
+
+    Note over A,B: Colors are random. Here A is White.
+    A->>S: move
+    S->>S: Check turn, legality and time
+    S-->>B: move (with clocks)
+    S-->>A: clock
+
+    A->>S: chat, draw_offer or resign
+    S-->>B: chat, draw_offer or game_over
+    S-->>A: chat or game_over
+```
+
+For an invite, the first player sends `init_game` with `room: { action: "create" }` and receives `room_created` with a code. The friend joins by sending that code.
+
+| Part | Code |
+|---|---|
+| Screens and board | `frontend/src/screens`, `frontend/src/components` |
+| Server connection | `frontend/src/hooks/useSockets.ts` |
+| Computer opponent | `frontend/src/lib/bot.worker.ts` |
+| Matchmaking and rooms | `backend/src/GameManager.ts` |
+| Game rules and clocks | `backend/src/Game.ts` |
+| Message types | `backend/src/messages.ts` |
+
+The server keeps games in memory and has no database, so restarting it ends any games in progress.
 
 ## Features
 
