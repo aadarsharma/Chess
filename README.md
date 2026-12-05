@@ -2,25 +2,32 @@
 
 This is a web-based chess application built using web sockets for real-time gameplay. Players can connect to the application and play chess against each other, with moves being updated in real time.
 
+**Play it live:** https://chess-vert-mu.vercel.app
+
 ## Screenshots
 
-### Consider the first tab as Player1(White) and second tab as Player2(Black)
+### Home
+Choose online play, the computer or a game on one screen.
 
-### Play Online
-![Play Online](./frontend/images/1.png)
-### Play Player1(White)
-![Play(White)](./frontend/images/2.png)
-- Only after another user comes online then it can played, the Player2(Black) also goes online
-### Move made by Player2(White)
-![Move(White)](./frontend/images/4.png)
-- Move made by white player
-### Move made by Player2(Black)
-![Move Updated on another users page](./frontend/images/5.png)
-- Move made by black player
-### Move made by Player2(Black) updated on Player1(White) page
-![Move](./frontend/images/6.png)
-- Move made by black player and that also gets updated on white players web page
+![Home page with an animated chessboard and game options](./frontend/images/home.png)
 
+### Invite a friend
+Share the link, and the game starts when your friend opens it.
+
+![Invite link while waiting for a friend](./frontend/images/invite.png)
+
+### Online game
+Both players see moves, clocks and chat as they happen.
+
+| White | Black |
+|---|---|
+| ![Online game from White's side](./frontend/images/online-white.png) | ![The same game from Black's side](./frontend/images/online-black.png) |
+
+### Play the computer
+![Practice game against the computer](./frontend/images/computer.png)
+
+### Mobile
+<img src="./frontend/images/mobile.png" alt="Finished game on a phone-sized screen" width="320">
 
 ### System Architecture
 
@@ -60,7 +67,7 @@ To run the application locally, follow these steps:
    npm install
    npm run dev
    ```
-4. Open `http://localhost:5173` in two browser tabs and click **Play** in each.
+4. Open `http://localhost:5173` in two browser tabs and click **Play online** in each.
 
 ## Deployment
 
