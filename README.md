@@ -59,6 +59,11 @@ To run the application locally, follow these steps:
    ```
 4. Open `http://localhost:5173` in two browser tabs and click **Play** in each.
 
+## Deployment
+
+1. **Game server (Render):** create a new Blueprint from this repository; it uses `render.yaml`.
+2. **Frontend (Vercel):** import this repository, set the root directory to `frontend`, and add the environment variable `VITE_WS_URL` with the server's address, starting with `wss://`.
+
 ## Usage
 
 1. Play chess against your opponent, with moves being updated in real time.
