@@ -1,7 +1,7 @@
 import { WebSocketServer } from 'ws';
 import { GameManager } from './GameManager';
 
-const wss = new WebSocketServer({ port: Number(process.env.PORT) || 8080 });
+const wss = new WebSocketServer({ port: Number(process.env.PORT) || 8080, maxPayload: 4096 });
 
 const gameManager = new GameManager();
 

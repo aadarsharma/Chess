@@ -28,9 +28,12 @@ This is a web-based chess application built using web sockets for real-time game
 
 ## Features
 
-- **Real-time Gameplay:** Play chess against other players with moves being updated in real time.
-- **WebSocket Communication:** Use web sockets to enable real-time communication between players.
-- **Responsive Design:** The application is designed to work well on both desktop and mobile devices.
+- **Online play:** random opponents or private invite links, with moves updated in real time.
+- **Time controls:** 1, 3+2, 5 and 10 minute clocks run by the server, or no clock.
+- **In-game tools:** resign, draw offers and chat.
+- **Practice:** play the computer at three levels, or two players on one screen.
+- **Board:** drag or click to move, legal-move hints, captured pieces, move review, PGN copy, four themes and sounds.
+- **Responsive Design:** works on both desktop and mobile.
 
 ## Technologies Used
 
@@ -67,13 +70,13 @@ To run the application locally, follow these steps:
 ## Usage
 
 1. Play chess against your opponent, with moves being updated in real time.
-2. The game ends on checkmate, on a draw, or when a player leaves.
+2. The game ends on checkmate, draw, resignation, timeout, or when a player leaves.
 
 ## Future Improvements
 
-- **Additional Game Modes:** Add support for different chess variants or custom game modes.
-- **Enhanced User Experience:** Improve the overall user interface and experience.
-- **Game History:** Implement a feature to view past games and their outcomes.
+- **Accounts and ratings**
+- **Game History:** view past games and their outcomes.
+- **Reconnection:** resume a game after losing the connection.
 
 ## Contributors
 

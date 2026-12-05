@@ -1,6 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GAME_OVER = exports.MOVE = exports.INIT_GAME = void 0;
+exports.ROOM_ERROR = exports.ROOM_CREATED = exports.CHAT = exports.DRAW_DECLINE = exports.DRAW_ACCEPT = exports.DRAW_OFFER = exports.RESIGN = exports.CANCEL = exports.GAME_OVER = exports.MOVE = exports.INIT_GAME = void 0;
 exports.INIT_GAME = "init_game";
 exports.MOVE = "move";
 exports.GAME_OVER = "game_over";
+exports.CANCEL = "cancel";
+exports.RESIGN = "resign";
+exports.DRAW_OFFER = "draw_offer";
+exports.DRAW_ACCEPT = "draw_accept";
+exports.DRAW_DECLINE = "draw_decline";
+exports.CHAT = "chat";
+exports.ROOM_CREATED = "room_created";
+exports.ROOM_ERROR = "room_error";
