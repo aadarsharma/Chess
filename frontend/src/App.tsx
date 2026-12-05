@@ -16,7 +16,7 @@ function Screens() {
 
 function App() {
   return (
-    <div className='min-h-screen bg-slate-950 text-slate-100'>
+    <div className='min-h-screen bg-slate-950 bg-[radial-gradient(60rem_40rem_at_80%_-10%,rgba(16,185,129,0.18),transparent),radial-gradient(50rem_40rem_at_-10%_30%,rgba(56,189,248,0.10),transparent)] text-slate-100'>
       <BrowserRouter>
         <Screens />
       </BrowserRouter>
