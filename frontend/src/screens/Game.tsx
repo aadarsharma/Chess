@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "../components/Button"
 import { ChessBoard } from "../components/ChessBoard"
 import { useSocket } from "../hooks/useSockets"
@@ -18,8 +19,15 @@ export const Game = () => {
 
     useEffect(() => {
         if(!socket) {
+            setWaiting(false);
+            // A game can't be resumed on a new connection
+            setResult(current => current ?? "Connection lost");
             return;
         }
+        chess.reset();
+        setBoard(chess.board());
+        setColor(null);
+        setResult(null);
         socket.onmessage = (event) => {
             const message = JSON.parse(event.data);
             switch(message.type) {
@@ -51,34 +59,53 @@ export const Game = () => {
         }
     }, [socket, chess]);
 
-    if(!socket) return <div className="text-white">Connecting...</div>
-
     const playing = color !== null && result === null;
-    return <div className="justify-center flex">
-        <div className="pt-8 max-w-screen-lg w-full">
-            <div className="grid grid-cols-6 gap-4 w-full">
-                <div className="col-span-4 w-full flex justify-center">
-                    <ChessBoard chess={chess} setBoard={setBoard} socket={socket} board={board} color={color} active={playing} />
-                </div>
-                <div className="col-span-2 bg-slate-900 w-full flex justify-center">
-                    <div className="pt-8 text-white text-center">
-                        {result && <p className="mb-4 text-xl font-bold">{result}</p>}
-                        {playing && <p className="text-xl">
-                            You are {color === "w" ? "White" : "Black"}.<br />
-                            {chess.turn() === color ? "Your turn" : "Opponent's turn"}
-                        </p>}
-                        {!playing && (waiting ? <p>Waiting for an opponent...</p> : <Button onClick={()=> {
-                            socket.send(JSON.stringify({
-                                type: INIT_GAME,
-                                payload: {}
-                            }))
-                            setWaiting(true);
-                        }}>
-                            {result ? "Play again" : "Play"}
-                        </Button>)}
-                    </div>
-                </div>
+    const history = chess.history();
+
+    const status = !socket ? "Connecting to the game server..."
+        : result ? result
+        : playing ? (chess.turn() === color ? "Your turn" : "Opponent's turn")
+        : waiting ? "Waiting for an opponent..."
+        : "Ready to play";
+
+    return <main className="mx-auto flex min-h-screen max-w-6xl flex-col px-4 py-6">
+        <header className="mb-6 flex items-center justify-between">
+            <Link to="/" className="text-2xl font-bold">Chess</Link>
+            <span className="flex items-center gap-2 text-sm text-slate-400">
+                <span className={`h-2 w-2 rounded-full ${socket ? "bg-emerald-400" : "animate-pulse bg-amber-400"}`} />
+                {socket ? "Connected" : "Connecting"}
+            </span>
+        </header>
+        <div className="grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
+            <div className="flex justify-center">
+                <ChessBoard chess={chess} setBoard={setBoard} socket={socket} board={board} color={color} active={playing && socket !== null} />
             </div>
+            <aside className="rounded-2xl bg-slate-900 p-6 ring-1 ring-white/10">
+                {color && <p className="text-sm text-slate-400">You are playing {color === "w" ? "White" : "Black"}</p>}
+                <p role="status" className="mt-1 text-2xl font-bold">{status}</p>
+                {playing && chess.inCheck() && <p className="mt-1 font-semibold text-red-400">Check!</p>}
+                {!playing && <div className="mt-6">
+                    <Button disabled={!socket || waiting} onClick={() => {
+                        socket?.send(JSON.stringify({
+                            type: INIT_GAME,
+                            payload: {}
+                        }))
+                        setWaiting(true);
+                    }}>
+                        {result ? "Play again" : "Play"}
+                    </Button>
+                </div>}
+                <h2 className="mt-8 text-sm font-semibold uppercase tracking-wide text-slate-400">Moves</h2>
+                {history.length === 0
+                    ? <p className="mt-2 text-slate-500">No moves yet</p>
+                    : <ol className="mt-2 max-h-72 overflow-y-auto font-mono text-sm">
+                        {history.filter((_, i) => i % 2 === 0).map((move, i) => <li key={i} className="grid grid-cols-[3rem_1fr_1fr] rounded px-2 py-1 odd:bg-slate-800/60">
+                            <span className="text-slate-500">{i + 1}.</span>
+                            <span>{move}</span>
+                            <span>{history[i * 2 + 1]}</span>
+                        </li>)}
+                    </ol>}
+            </aside>
         </div>
-    </div>
+    </main>
 }

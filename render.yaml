@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: chess-server
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
