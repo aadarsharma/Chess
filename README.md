@@ -43,19 +43,26 @@ This is a web-based chess application built using web sockets for real-time game
 
 To run the application locally, follow these steps:
 
-1. Clone the repository: `git clone https://github.com/aadarsharma/chess.git`
-2. Install dependencies: `npm install`
-3. Starting the backend: `cd backend1`
-4. Build the project: `tsc -b`
-5. Run the backend: `node dist/index.js`
-6. Starting the frontend: `cd frontend`
-7. Access the project locally: `npm run dev`
-8. Access the application in your browser at `http://localhost:5137`
+1. Clone the repository: `git clone https://github.com/aadarsharma/Chess.git`
+2. Start the backend (listens on port 8080):
+   ```sh
+   cd backend
+   npm install
+   npm run build
+   npm start
+   ```
+3. In a second terminal, start the frontend:
+   ```sh
+   cd frontend
+   npm install
+   npm run dev
+   ```
+4. Open `http://localhost:5173` in two browser tabs and click **Play** in each.
 
 ## Usage
 
 1. Play chess against your opponent, with moves being updated in real time.
-2. The game ends when one player checkmates the other or if a player resigns.
+2. The game ends on checkmate, on a draw, or when a player leaves.
 
 ## Future Improvements
 
